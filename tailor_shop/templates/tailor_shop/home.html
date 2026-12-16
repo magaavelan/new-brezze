@@ -1,0 +1,81 @@
+{% extends "tailor_shop/base.html" %}
+{% load static %}
+{% block title %}{{ SHOP_NAME }} | Thoughtful Tailoring{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-shade"></div>
+  <div class="container hero-content">
+    <p class="eyebrow eyebrow-light">THE ART OF A BETTER FIT</p>
+    <h1>Made for you.<br><em>Made to last.</em></h1>
+    <p class="hero-intro">Personal tailoring, considered fabrics, and the quiet confidence of a perfect fit.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="{% url 'shirts' %}">Explore shirts <span aria-hidden="true">→</span></a>
+      <a class="text-link text-link-light" href="{% url 'contact' %}">Book a measurement <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="hero-caption">NEW BREEZE · PERSONAL TAILORING</p>
+  </div>
+</section>
+
+<section class="process-strip">
+  <div class="container process-grid">
+    <div class="process-heading"><p class="eyebrow">A BETTER WAY TO DRESS</p><h2>Made around you.</h2></div>
+    <div class="process-step"><span>01</span><div><h3>Discover</h3><p>Tell us what you need and how you like to wear it.</p></div></div>
+    <div class="process-step"><span>02</span><div><h3>Measure</h3><p>We take the time to understand your fit and preferences.</p></div></div>
+    <div class="process-step"><span>03</span><div><h3>Make</h3><p>Your piece is carefully crafted and finished for you.</p></div></div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="section-heading">
+      <div><p class="eyebrow">THE CRAFT</p><h2>Tailoring for every day.</h2></div>
+      <a class="text-link" href="{% url 'services' %}">View all services <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="row g-4">
+      {% for service in services %}
+        <div class="col-md-6 col-lg-3"><article class="service-card">
+          {% if service.image %}<img class="service-image" src="{{ service.image.url }}" alt="{{ service.name }}" loading="lazy">{% elif service.slug == "made-to-measure-shirts" %}<img class="service-image" src="{% static 'images/Made-to-Measure Shirts.png' %}" alt="{{ service.name }}" loading="lazy">{% elif service.slug == "suits-blazers" %}<img class="service-image" src="{% static 'images/Suits & Blazers.png' %}" alt="{{ service.name }}" loading="lazy">{% elif service.slug == "expert-alterations" %}<img class="service-image" src="{% static 'images/Expert Alterations.png' %}" alt="{{ service.name }}" loading="lazy">{% elif service.slug == "wedding-occasion-wear" %}<img class="service-image" src="{% static 'images/Wedding & Occasion Wear.png' %}" alt="{{ service.name }}" loading="lazy">{% else %}<div class="image-fallback service-image" aria-hidden="true"><span>NEW BREEZE</span></div>{% endif %}
+          <p class="eyebrow">{{ service.get_category_display }}</p><h3>{{ service.name }}</h3>
+          <p class="card-muted">{{ service.turnaround_days }}</p>
+          {% if service.starting_price %}<p class="price-line">From {{ SHOP_CURRENCY_SYMBOL }}{{ service.starting_price|floatformat:0 }}</p>{% endif %}
+        </article></div>
+      {% empty %}
+        <div class="col-12"><p class="empty-note">Our tailoring services will be listed here shortly.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-pad section-soft">
+  <div class="container">
+    <div class="section-heading">
+      <div><p class="eyebrow">THE SHIRT EDIT</p><h2>Everyday, elevated.</h2></div>
+      <a class="text-link" href="{% url 'shirts' %}">Explore the collection <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="row g-4">
+      {% for shirt in shirts %}
+        <div class="col-6 col-lg-3"><article class="product-card">
+          <a class="product-image-wrap" href="{% url 'shirt_detail' shirt.slug %}" aria-label="View {{ shirt.title }}">
+            {% if shirt.image %}<img class="product-image" src="{{ shirt.image.url }}" alt="{{ shirt.title }}" loading="lazy">{% elif shirt.slug == "evening-poplin" %}<img class="product-image" src="{% static 'images/Evening Poplin.png' %}" alt="{{ shirt.title }}" loading="lazy">{% elif shirt.slug == "blue-giza-classic" %}<img class="product-image" src="{% static 'images/Blue Giza Classic.png' %}" alt="{{ shirt.title }}" loading="lazy">{% elif shirt.slug == "everyday-oxford" %}<img class="product-image" src="{% static 'images/Everyday Oxford.png' %}" alt="{{ shirt.title }}" loading="lazy">{% elif shirt.slug == "coastal-linen-shirt" %}<img class="product-image" src="{% static 'images/Coastal Linen Shirt.png' %}" alt="{{ shirt.title }}" loading="lazy">{% else %}<div class="image-fallback product-image" aria-hidden="true"><span>{{ shirt.color }}</span></div>{% endif %}
+          </a>
+          <p class="eyebrow">{{ shirt.fabric }}</p><h3><a href="{% url 'shirt_detail' shirt.slug %}">{{ shirt.title }}</a></h3>
+          <p class="price-line">{{ SHOP_CURRENCY_SYMBOL }}{{ shirt.price|floatformat:0 }}</p>
+        </article></div>
+      {% empty %}
+        <div class="col-12"><p class="empty-note">Our collection will be available shortly.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="visit-section">
+  <div class="container visit-grid">
+    <div><p class="eyebrow eyebrow-light">A PERSONAL TOUCH</p><h2>Come in.<br><em>We’ll make it fit.</em></h2><p>Start with a conversation. We’ll help you find the right fabric, details, and fit.</p><a class="btn btn-gold" href="{% url 'contact' %}">Plan your visit <span aria-hidden="true">→</span></a></div>
+    <div class="visit-card">
+      <p class="eyebrow">FIND US</p><h3>{{ SHOP_NAME }}</h3><p>{{ SHOP_ADDRESS }}</p><p>{{ SHOP_HOURS }}</p>
+      <iframe class="map-frame" src="https://www.google.com/maps?q={{ SHOP_MAP_QUERY|urlencode }}&output=embed" title="Map showing {{ SHOP_NAME }} in {{ SHOP_ADDRESS }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a class="text-link home-directions" href="{{ SHOP_MAP_URL }}" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+{% endblock %}

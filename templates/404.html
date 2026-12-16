@@ -1,0 +1,5 @@
+{% extends "tailor_shop/base.html" %}
+{% block title %}Page not found | {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="error-page"><div class="container"><p class="eyebrow">404 · NOT FOUND</p><h1>This page took a different turn.</h1><p>The page you’re looking for may have moved or is no longer available.</p><a class="btn btn-dark" href="{% url 'home' %}">Back to home <span aria-hidden="true">→</span></a></div></section>
+{% endblock %}

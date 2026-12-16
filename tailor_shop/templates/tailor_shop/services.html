@@ -1,0 +1,22 @@
+{% extends "tailor_shop/base.html" %}
+{% load static %}
+{% block title %}Tailoring Services | {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">MADE WITH INTENTION</p><h1>Tailoring services</h1><p>From a small adjustment to a piece made from the first stitch, every detail matters.</p></div></section>
+<section class="section-pad"><div class="container">
+  <nav class="filter-tabs" aria-label="Filter tailoring services">
+    <a class="{% if not selected_category %}active{% endif %}" href="{% url 'services' %}">All services</a>
+    {% for value, label in categories %}<a class="{% if selected_category == value %}active{% endif %}" href="?category={{ value }}">{{ label }}</a>{% endfor %}
+  </nav>
+  <div class="row g-4">
+    {% for service in services %}
+      <div class="col-md-6 col-lg-4"><article class="service-card service-card-large">
+        {% if service.image %}<img class="service-image" src="{{ service.image.url }}" alt="{{ service.name }}" loading="lazy">{% elif service.slug == "made-to-measure-shirts" %}<img class="service-image" src="{% static 'images/Made-to-Measure Shirts.png' %}" alt="{{ service.name }}" loading="lazy">{% elif service.slug == "suits-blazers" %}<img class="service-image" src="{% static 'images/Suits & Blazers.png' %}" alt="{{ service.name }}" loading="lazy">{% elif service.slug == "expert-alterations" %}<img class="service-image" src="{% static 'images/Expert Alterations.png' %}" alt="{{ service.name }}" loading="lazy">{% elif service.slug == "wedding-occasion-wear" %}<img class="service-image" src="{% static 'images/Wedding & Occasion Wear.png' %}" alt="{{ service.name }}" loading="lazy">{% else %}<div class="image-fallback service-image" aria-hidden="true"><span>NEW BREEZE</span></div>{% endif %}
+        <p class="eyebrow">{{ service.get_category_display }}</p><h2>{{ service.name }}</h2><p>{{ service.description }}</p>
+        <div class="service-meta"><span>{{ service.turnaround_days }}</span>{% if service.starting_price %}<span>From {{ SHOP_CURRENCY_SYMBOL }}{{ service.starting_price|floatformat:0 }}</span>{% endif %}</div>
+      </article></div>
+    {% empty %}<div class="col-12"><p class="empty-note">No services are listed for this category yet.</p></div>{% endfor %}
+  </div>
+  <div class="center-cta"><p class="eyebrow">LET’S FIND YOUR FIT</p><h2>Ready for a fitting?</h2><a class="btn btn-dark" href="{% url 'contact' %}">Book a fitting <span aria-hidden="true">→</span></a></div>
+</div></section>
+{% endblock %}

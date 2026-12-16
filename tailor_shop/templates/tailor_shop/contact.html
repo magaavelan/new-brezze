@@ -1,0 +1,32 @@
+{% extends "tailor_shop/base.html" %}
+{% block title %}Book a Measurement | {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow">START A CONVERSATION</p><h1>Book a measurement</h1><p>Tell us a little about what you have in mind. We’ll be in touch to arrange a time.</p></div></section>
+<section class="section-pad"><div class="container contact-grid">
+  <div class="contact-form-panel">
+    <p class="eyebrow">APPOINTMENT REQUEST</p><h2>Let’s find your fit.</h2>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-field{% if field.errors %} has-error{% endif %}">
+          <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span aria-hidden="true"> *</span>{% endif %}</label>
+          {{ field }}
+          {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+          {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+      <button class="btn btn-dark btn-wide" type="submit">Send appointment request <span aria-hidden="true">→</span></button>
+      <p class="small-note">Fields marked with * are required.</p>
+    </form>
+  </div>
+  <aside class="contact-aside">
+    <div><p class="eyebrow">VISIT THE STUDIO</p><h2>A little more personal.</h2><p>We’d love to help you choose the right service, fabric, and fit.</p></div>
+    <div class="contact-detail"><span>Address</span><p>{{ SHOP_ADDRESS }}</p></div>
+    <div class="contact-detail"><span>Hours</span><p>{{ SHOP_HOURS }}</p></div>
+    <div class="contact-detail"><span>Call</span><a href="{{ SHOP_PHONE_LINK }}">{{ SHOP_PHONE_DISPLAY }}</a></div>
+    <a class="text-link contact-whatsapp" href="https://wa.me/{{ SHOP_WHATSAPP_NUMBER }}?text={{ SHOP_WHATSAPP_MESSAGE|urlencode }}" target="_blank" rel="noopener noreferrer">Message us on WhatsApp <span aria-hidden="true">↗</span></a>
+    <iframe class="map-frame contact-map" src="https://www.google.com/maps?q={{ SHOP_MAP_QUERY|urlencode }}&output=embed" title="Map showing {{ SHOP_NAME }} in {{ SHOP_ADDRESS }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <a class="btn btn-outline-gold directions-button" href="{{ SHOP_MAP_URL }}" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+  </aside>
+</div></section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "tailor_shop/base.html" %}
+{% load static %}
+{% block title %}{{ shirt.title }} | {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<section class="section-pad"><div class="container">
+  <p class="eyebrow"><a href="{% url 'shirts' %}">SHIRT COLLECTION</a> / {{ shirt.fabric|upper }}</p>
+  <div class="detail-grid">
+    <div class="detail-image-wrap">{% if shirt.image %}<img class="detail-image" src="{{ shirt.image.url }}" alt="{{ shirt.title }}">{% elif shirt.slug == "evening-poplin" %}<img class="detail-image" src="{% static 'images/Evening Poplin.png' %}" alt="{{ shirt.title }}">{% elif shirt.slug == "blue-giza-classic" %}<img class="detail-image" src="{% static 'images/Blue Giza Classic.png' %}" alt="{{ shirt.title }}">{% elif shirt.slug == "everyday-oxford" %}<img class="detail-image" src="{% static 'images/Everyday Oxford.png' %}" alt="{{ shirt.title }}">{% elif shirt.slug == "coastal-linen-shirt" %}<img class="detail-image" src="{% static 'images/Coastal Linen Shirt.png' %}" alt="{{ shirt.title }}">{% else %}<div class="image-fallback detail-image" aria-hidden="true"><span>{{ shirt.color }}</span></div>{% endif %}</div>
+    <div class="detail-copy">
+      {% if not shirt.in_stock %}<span class="sold-out-badge detail-badge">Sold out</span>{% endif %}
+      <p class="eyebrow">{{ shirt.fabric }}</p><h1>{{ shirt.title }}</h1><p class="detail-price">{{ SHOP_CURRENCY_SYMBOL }}{{ shirt.price|floatformat:0 }} <span>{{ SHOP_CURRENCY_CODE }}</span></p>
+      <p class="detail-description">{{ shirt.description }}</p>
+      <dl class="spec-list"><div><dt>Fabric</dt><dd>{{ shirt.fabric }}</dd></div><div><dt>Colour</dt><dd>{{ shirt.color }}</dd></div><div><dt>Available sizes</dt><dd>{{ shirt.available_sizes }}</dd></div><div><dt>Availability</dt><dd>{% if shirt.in_stock %}In stock{% else %}Currently sold out{% endif %}</dd></div></dl>
+      {% if whatsapp_url %}<a class="btn btn-dark btn-wide" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">Ask about this shirt <span aria-hidden="true">↗</span></a>{% else %}<a class="btn btn-dark btn-wide" href="{% url 'contact' %}">Enquire about this shirt <span aria-hidden="true">→</span></a>{% endif %}
+      <p class="small-note">Need a different fit? <a href="{% url 'contact' %}">Ask about made-to-measure.</a></p>
+    </div>
+  </div>
+</div></section>
+{% endblock %}
