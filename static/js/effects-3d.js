@@ -14,6 +14,8 @@
   }
 
   onReady(function () {
+    initScrollEffects();
+
     var targets = collectRevealTargets();
     if (reduceMotion || !('IntersectionObserver' in window)) {
       targets.forEach(function (el) {
@@ -28,6 +30,46 @@
       initHeroParallax();
     }
   });
+
+  /* ---------- Sticky glass navigation + scroll progress ---------- */
+
+  function initScrollEffects() {
+    var header = document.querySelector('.site-header');
+    var progress = document.querySelector('.scroll-progress');
+    var hero = document.querySelector('.hero');
+    var ticking = false;
+
+    function update() {
+      var scrollTop = window.scrollY || window.pageYOffset || 0;
+      var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      var amount = scrollable > 0 ? Math.max(0, Math.min(1, scrollTop / scrollable)) : 0;
+
+      if (progress) {
+        progress.style.transform = 'scaleX(' + amount + ')';
+      }
+
+      if (header) {
+        var threshold = 24;
+        if (hero) {
+          var heroBottom = hero.getBoundingClientRect().bottom + scrollTop;
+          threshold = heroBottom - header.offsetHeight;
+        }
+        header.classList.toggle('is-scrolled', scrollTop > threshold);
+      }
+      ticking = false;
+    }
+
+    function scheduleUpdate() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    update();
+  }
 
   /* ---------- Scroll reveal ---------- */
 
