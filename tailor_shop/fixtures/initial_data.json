@@ -1,0 +1,138 @@
+[
+{
+  "model": "tailor_shop.tailoringservice",
+  "pk": 1,
+  "fields": {
+    "name": "Made-to-Measure Shirts",
+    "slug": "made-to-measure-shirts",
+    "category": "custom-stitching",
+    "starting_price": "1499.00",
+    "turnaround_days": "3-5 Days",
+    "description": "A considered fit, shaped to your measurements and finished with your choice of details.",
+    "image": "",
+    "is_featured": true,
+    "display_order": 1
+  }
+},
+{
+  "model": "tailor_shop.tailoringservice",
+  "pk": 2,
+  "fields": {
+    "name": "Suits & Blazers",
+    "slug": "suits-blazers",
+    "category": "suits-blazers",
+    "starting_price": "8999.00",
+    "turnaround_days": "10-14 Days",
+    "description": "Personal tailoring for work, celebrations, and every occasion in between.",
+    "image": "",
+    "is_featured": true,
+    "display_order": 2
+  }
+},
+{
+  "model": "tailor_shop.tailoringservice",
+  "pk": 3,
+  "fields": {
+    "name": "Expert Alterations",
+    "slug": "expert-alterations",
+    "category": "alterations",
+    "starting_price": "399.00",
+    "turnaround_days": "2-4 Days",
+    "description": "Thoughtful adjustments that help your existing favourites fit just right.",
+    "image": "",
+    "is_featured": true,
+    "display_order": 3
+  }
+},
+{
+  "model": "tailor_shop.tailoringservice",
+  "pk": 4,
+  "fields": {
+    "name": "Wedding & Occasion Wear",
+    "slug": "wedding-occasion-wear",
+    "category": "ethnic-wedding",
+    "starting_price": "4999.00",
+    "turnaround_days": "7-14 Days",
+    "description": "Custom-finished occasion pieces with careful attention to fabric and detail.",
+    "image": "",
+    "is_featured": true,
+    "display_order": 4
+  }
+},
+{
+  "model": "tailor_shop.shirt",
+  "pk": 1,
+  "fields": {
+    "title": "Coastal Linen Shirt",
+    "slug": "coastal-linen-shirt",
+    "fabric": "Pure Linen",
+    "weave": "pure_linen",
+    "color": "Natural Ecru",
+    "available_sizes": "38, 40, 42, 44",
+    "price": "2499.00",
+    "description": "Breathable linen with a relaxed drape and a clean, versatile finish.",
+    "image": "",
+    "availability": "ready_to_stitch",
+    "in_stock": true,
+    "is_featured": true,
+    "created_at": "2026-12-15T06:19:40.424Z"
+  }
+},
+{
+  "model": "tailor_shop.shirt",
+  "pk": 2,
+  "fields": {
+    "title": "Everyday Oxford",
+    "slug": "everyday-oxford",
+    "fabric": "Oxford Cotton",
+    "weave": "oxford",
+    "color": "Soft White",
+    "available_sizes": "38, 40, 42, 44, 46",
+    "price": "1999.00",
+    "description": "A dependable cotton Oxford, finished for comfort from morning to evening.",
+    "image": "",
+    "availability": "ready_to_stitch",
+    "in_stock": true,
+    "is_featured": true,
+    "created_at": "2026-12-15T06:19:40.432Z"
+  }
+},
+{
+  "model": "tailor_shop.shirt",
+  "pk": 3,
+  "fields": {
+    "title": "Blue Giza Classic",
+    "slug": "blue-giza-classic",
+    "fabric": "Giza Cotton",
+    "weave": "giza_cotton",
+    "color": "Sky Blue",
+    "available_sizes": "40, 42, 44",
+    "price": "3299.00",
+    "description": "Smooth, lightweight cotton in a timeless shade of blue.",
+    "image": "",
+    "availability": "made_to_measure",
+    "in_stock": true,
+    "is_featured": true,
+    "created_at": "2026-12-15T06:19:40.439Z"
+  }
+},
+{
+  "model": "tailor_shop.shirt",
+  "pk": 4,
+  "fields": {
+    "title": "Evening Poplin",
+    "slug": "evening-poplin",
+    "fabric": "Cotton Poplin",
+    "weave": "poplin",
+    "color": "Deep Navy",
+    "available_sizes": "38, 40, 42",
+    "price": "2199.00",
+    "description": "Crisp poplin with a refined finish for a more polished look.",
+    "image": "",
+    "availability": "sold_out",
+    "in_stock": false,
+    "is_featured": true,
+    "created_at": "2026-12-15T06:19:40.447Z"
+  }
+}
+]
