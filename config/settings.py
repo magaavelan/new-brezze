@@ -22,8 +22,9 @@ ALLOWED_HOSTS = [
     ).split(",")
     if host.strip()
 ]
-if ".vercel.app" not in ALLOWED_HOSTS:
-    ALLOWED_HOSTS.append(".vercel.app")
+for host in (".onrender.com", ".vercel.app"):
+    if host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(host)
 
 INSTALLED_APPS = [
     'django.contrib.admin',
