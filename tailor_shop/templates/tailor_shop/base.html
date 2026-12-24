@@ -1,13 +1,54 @@
 {% load static %}
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="navy-ivory">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
+  <meta name="theme-color" content="#0F172A">
   <link rel="icon" type="image/webp" href="{% static 'images/NBlogo2.webp' %}">
   <title>{% block title %}{{ SHOP_NAME }} | Thoughtful Tailoring{% endblock %}</title>
   <meta name="description" content="{% block description %}Thoughtful tailoring, made personal. Discover bespoke clothing and considered alterations at {{ SHOP_NAME }}.{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ SHOP_NAME }} | Thoughtful Tailoring{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Thoughtful tailoring, made personal. Discover bespoke clothing and considered alterations at {{ SHOP_NAME }}.{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/NBlogo2.webp' %}">
+  <meta property="og:image:alt" content="{{ SHOP_NAME }} logo">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "{{ SHOP_NAME|escapejs }}",
+      "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/NBlogo2.webp' %}",
+      "telephone": "{{ SHOP_PHONE_DISPLAY|escapejs }}",
+      "url": "{{ request.scheme }}://{{ request.get_host }}{{ request.path }}",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "176, Bazaar Street, Old Bus Stand",
+        "addressLocality": "Polur",
+        "addressRegion": "Tamil Nadu",
+        "postalCode": "606803",
+        "addressCountry": "IN"
+      },
+      "sameAs": ["{{ SHOP_MAP_URL|escapejs }}"],
+      "openingHours": "Mo-Sa 09:00-21:00, Su 09:00-13:00"
+    }
+  </script>
+  <script>
+    (function () {
+      try {
+        var themes = ['navy-ivory', 'emerald-cream', 'burgundy-linen', 'midnight-gold'];
+        var savedTheme = window.localStorage.getItem('nb_theme');
+        if (themes.indexOf(savedTheme) !== -1) {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (error) {
+        /* Private browsing and locked-down storage should keep the default theme. */
+      }
+    }());
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,6 +70,13 @@
       </button>
       <div class="collapse navbar-collapse" id="mainNavigation">
         <div class="navbar-nav ms-auto align-items-lg-center flex-nowrap">
+          <div class="theme-switcher" role="group" aria-label="Choose a colour palette">
+            <span class="theme-switcher-label">Palette</span>
+            <button class="theme-swatch" type="button" data-theme-choice="navy-ivory" data-tooltip="Savile Navy" aria-label="Use Savile Navy palette" aria-pressed="true"></button>
+            <button class="theme-swatch" type="button" data-theme-choice="emerald-cream" data-tooltip="Heritage Emerald" aria-label="Use Heritage Emerald palette" aria-pressed="false"></button>
+            <button class="theme-swatch" type="button" data-theme-choice="burgundy-linen" data-tooltip="Royal Burgundy" aria-label="Use Royal Burgundy palette" aria-pressed="false"></button>
+            <button class="theme-swatch" type="button" data-theme-choice="midnight-gold" data-tooltip="Midnight Noir" aria-label="Use Midnight Noir palette" aria-pressed="false"></button>
+          </div>
           <a class="nav-link" href="{% url 'services' %}">Services</a>
           <a class="nav-link" href="{% url 'shirts' %}">Shirt Collection</a>
           <a class="nav-link" href="{{ SHOP_PHONE_LINK }}">Contact</a>

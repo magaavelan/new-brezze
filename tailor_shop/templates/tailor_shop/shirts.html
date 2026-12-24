@@ -1,13 +1,44 @@
 {% extends "tailor_shop/base.html" %}
 {% load static %}
 {% block title %}Shirt Collection | {{ SHOP_NAME }}{% endblock %}
+{% block description %}Explore considered shirt fabrics, weave tags, and made-to-measure availability at {{ SHOP_NAME }}.{% endblock %}
+{% block og_title %}Shirt Collection | {{ SHOP_NAME }}{% endblock %}
+{% block og_description %}Explore considered shirt fabrics, weave tags, and made-to-measure availability at {{ SHOP_NAME }}.{% endblock %}
 {% block content %}
 <section class="page-hero"><div class="container"><p class="eyebrow">THE SHIRT EDIT</p><h1>Considered, down to the last stitch.</h1><p>Thoughtful fabrics and timeless colours, selected for everyday wear.</p></div></section>
 <section class="section-pad"><div class="container">
   <form class="catalog-filters" method="get">
-    <label>Fabric<select name="fabric" class="form-select"><option value="">All fabrics</option>{% for fabric in fabrics %}<option value="{{ fabric }}" {% if selected_fabric == fabric %}selected{% endif %}>{{ fabric }}</option>{% endfor %}</select></label>
-    <label>Availability<select name="stock" class="form-select"><option value="">All items</option><option value="in" {% if selected_stock == "in" %}selected{% endif %}>In stock</option><option value="out" {% if selected_stock == "out" %}selected{% endif %}>Sold out</option></select></label>
-    <label>Sort by<select name="sort" class="form-select"><option value="newest" {% if selected_sort == "newest" %}selected{% endif %}>Recently added</option><option value="price_asc" {% if selected_sort == "price_asc" %}selected{% endif %}>Price: low to high</option><option value="price_desc" {% if selected_sort == "price_desc" %}selected{% endif %}>Price: high to low</option></select></label>
+    <label>Weave
+      <select name="weave" class="form-select">
+        <option value="">All weaves</option>
+        {% for value, label in weaves %}<option value="{{ value }}" {% if selected_weave == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Colour
+      <select name="color" class="form-select">
+        <option value="">All colours</option>
+        {% for color in colors %}<option value="{{ color }}" {% if selected_color == color %}selected{% endif %}>{{ color }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Availability
+      <select name="availability" class="form-select">
+        <option value="">All availability</option>
+        {% for value, label in availabilities %}<option value="{{ value }}" {% if selected_availability == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Fabric
+      <select name="fabric" class="form-select">
+        <option value="">All fabrics</option>
+        {% for fabric in fabrics %}<option value="{{ fabric }}" {% if selected_fabric == fabric %}selected{% endif %}>{{ fabric }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Sort by
+      <select name="sort" class="form-select">
+        <option value="newest" {% if selected_sort == "newest" %}selected{% endif %}>Recently added</option>
+        <option value="price_asc" {% if selected_sort == "price_asc" %}selected{% endif %}>Price: low to high</option>
+        <option value="price_desc" {% if selected_sort == "price_desc" %}selected{% endif %}>Price: high to low</option>
+      </select>
+    </label>
     <button class="btn btn-dark filter-submit" type="submit">Apply filters</button>
   </form>
   <div class="row g-4 catalog-grid">
@@ -15,10 +46,13 @@
       <div class="col-6 col-lg-3"><article class="product-card">
         <a class="product-image-wrap" href="{% url 'shirt_detail' shirt.slug %}" aria-label="View {{ shirt.title }}">
           {% if shirt.image %}<img class="product-image" src="{{ shirt.image.url }}" alt="{{ shirt.title }}" loading="lazy">{% elif shirt.slug == "evening-poplin" %}<img class="product-image" src="{% static 'images/Evening Poplin.png' %}" alt="{{ shirt.title }}" loading="lazy">{% elif shirt.slug == "blue-giza-classic" %}<img class="product-image" src="{% static 'images/Blue Giza Classic.png' %}" alt="{{ shirt.title }}" loading="lazy">{% elif shirt.slug == "everyday-oxford" %}<img class="product-image" src="{% static 'images/Everyday Oxford.png' %}" alt="{{ shirt.title }}" loading="lazy">{% elif shirt.slug == "coastal-linen-shirt" %}<img class="product-image" src="{% static 'images/Coastal Linen Shirt.png' %}" alt="{{ shirt.title }}" loading="lazy">{% else %}<div class="image-fallback product-image" aria-hidden="true"><span>{{ shirt.color }}</span></div>{% endif %}
-          {% if not shirt.in_stock %}<span class="sold-out-badge">Sold out</span>{% endif %}
+          <span class="availability-badge{% if shirt.availability == 'sold_out' or not shirt.in_stock %} availability-sold-out{% elif shirt.availability == 'made_to_measure' %} availability-made-to-measure{% endif %}">{{ shirt.availability_display }}</span>
         </a>
-        <p class="eyebrow">{{ shirt.fabric }}</p><h2><a href="{% url 'shirt_detail' shirt.slug %}">{{ shirt.title }}</a></h2><p class="card-muted">{{ shirt.color }}</p>
+        <p class="eyebrow">{{ shirt.get_weave_display }}</p>
+        <h2><a href="{% url 'shirt_detail' shirt.slug %}">{{ shirt.title }}</a></h2>
+        <p class="card-muted fabric-colour"><span class="fabric-dot" data-color="{{ shirt.color|lower }}" aria-hidden="true"></span>{{ shirt.color }} · {{ shirt.fabric }}</p>
         <p class="price-line">{{ SHOP_CURRENCY_SYMBOL }}{{ shirt.price|floatformat:0 }}</p>
+        <a class="btn btn-outline-gold product-card-action" href="{% url 'contact' %}?inquiry_type=swatch_request&amp;shirt={{ shirt.slug }}">Request a swatch <span aria-hidden="true">→</span></a>
       </article></div>
     {% empty %}<div class="col-12"><p class="empty-note">No shirts match these filters. Try changing your selection.</p></div>{% endfor %}
   </div>

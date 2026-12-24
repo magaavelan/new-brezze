@@ -58,8 +58,11 @@
           <a class="product-image-wrap" href="{% url 'shirt_detail' shirt.slug %}" aria-label="View {{ shirt.title }}">
             {% if shirt.image %}<img class="product-image" src="{{ shirt.image.url }}" alt="{{ shirt.title }}" loading="lazy">{% elif shirt.slug == "evening-poplin" %}<img class="product-image" src="{% static 'images/Evening Poplin.png' %}" alt="{{ shirt.title }}" loading="lazy">{% elif shirt.slug == "blue-giza-classic" %}<img class="product-image" src="{% static 'images/Blue Giza Classic.png' %}" alt="{{ shirt.title }}" loading="lazy">{% elif shirt.slug == "everyday-oxford" %}<img class="product-image" src="{% static 'images/Everyday Oxford.png' %}" alt="{{ shirt.title }}" loading="lazy">{% elif shirt.slug == "coastal-linen-shirt" %}<img class="product-image" src="{% static 'images/Coastal Linen Shirt.png' %}" alt="{{ shirt.title }}" loading="lazy">{% else %}<div class="image-fallback product-image" aria-hidden="true"><span>{{ shirt.color }}</span></div>{% endif %}
           </a>
-          <p class="eyebrow">{{ shirt.fabric }}</p><h3><a href="{% url 'shirt_detail' shirt.slug %}">{{ shirt.title }}</a></h3>
+          <span class="availability-badge{% if shirt.availability == 'sold_out' or not shirt.in_stock %} availability-sold-out{% elif shirt.availability == 'made_to_measure' %} availability-made-to-measure{% endif %}">{{ shirt.availability_display }}</span>
+          <p class="eyebrow">{{ shirt.get_weave_display }}</p><h3><a href="{% url 'shirt_detail' shirt.slug %}">{{ shirt.title }}</a></h3>
+          <p class="card-muted fabric-colour"><span class="fabric-dot" data-color="{{ shirt.color|lower }}" aria-hidden="true"></span>{{ shirt.color }} · {{ shirt.fabric }}</p>
           <p class="price-line">{{ SHOP_CURRENCY_SYMBOL }}{{ shirt.price|floatformat:0 }}</p>
+          <a class="btn btn-outline-gold product-card-action" href="{% url 'contact' %}?inquiry_type=swatch_request&amp;shirt={{ shirt.slug }}">Request a swatch <span aria-hidden="true">→</span></a>
         </article></div>
       {% empty %}
         <div class="col-12"><p class="empty-note">Our collection will be available shortly.</p></div>

@@ -1,18 +1,22 @@
 {% extends "tailor_shop/base.html" %}
 {% load static %}
 {% block title %}{{ shirt.title }} | {{ SHOP_NAME }}{% endblock %}
+{% block description %}{{ shirt.title }} in {{ shirt.get_weave_display }}. Request a fitting, shirt inquiry, or swatch from {{ SHOP_NAME }}.{% endblock %}
+{% block og_title %}{{ shirt.title }} | {{ SHOP_NAME }}{% endblock %}
+{% block og_description %}{{ shirt.title }} in {{ shirt.get_weave_display }}. Request a fitting, shirt inquiry, or swatch from {{ SHOP_NAME }}.{% endblock %}
 {% block content %}
 <section class="section-pad"><div class="container">
-  <p class="eyebrow"><a href="{% url 'shirts' %}">SHIRT COLLECTION</a> / {{ shirt.fabric|upper }}</p>
+  <p class="eyebrow"><a href="{% url 'shirts' %}">SHIRT COLLECTION</a> / {{ shirt.get_weave_display|upper }}</p>
   <div class="detail-grid">
     <div class="detail-image-wrap">{% if shirt.image %}<img class="detail-image" src="{{ shirt.image.url }}" alt="{{ shirt.title }}">{% elif shirt.slug == "evening-poplin" %}<img class="detail-image" src="{% static 'images/Evening Poplin.png' %}" alt="{{ shirt.title }}">{% elif shirt.slug == "blue-giza-classic" %}<img class="detail-image" src="{% static 'images/Blue Giza Classic.png' %}" alt="{{ shirt.title }}">{% elif shirt.slug == "everyday-oxford" %}<img class="detail-image" src="{% static 'images/Everyday Oxford.png' %}" alt="{{ shirt.title }}">{% elif shirt.slug == "coastal-linen-shirt" %}<img class="detail-image" src="{% static 'images/Coastal Linen Shirt.png' %}" alt="{{ shirt.title }}">{% else %}<div class="image-fallback detail-image" aria-hidden="true"><span>{{ shirt.color }}</span></div>{% endif %}</div>
     <div class="detail-copy">
-      {% if not shirt.in_stock %}<span class="sold-out-badge detail-badge">Sold out</span>{% endif %}
-      <p class="eyebrow">{{ shirt.fabric }}</p><h1>{{ shirt.title }}</h1><p class="detail-price">{{ SHOP_CURRENCY_SYMBOL }}{{ shirt.price|floatformat:0 }} <span>{{ SHOP_CURRENCY_CODE }}</span></p>
+      <span class="availability-badge detail-badge{% if shirt.availability == 'sold_out' or not shirt.in_stock %} availability-sold-out{% elif shirt.availability == 'made_to_measure' %} availability-made-to-measure{% endif %}">{{ shirt.availability_display }}</span>
+      <p class="eyebrow">{{ shirt.get_weave_display }}</p><h1>{{ shirt.title }}</h1><p class="detail-price">{{ SHOP_CURRENCY_SYMBOL }}{{ shirt.price|floatformat:0 }} <span>{{ SHOP_CURRENCY_CODE }}</span></p>
       <p class="detail-description">{{ shirt.description }}</p>
-      <dl class="spec-list"><div><dt>Fabric</dt><dd>{{ shirt.fabric }}</dd></div><div><dt>Colour</dt><dd>{{ shirt.color }}</dd></div><div><dt>Available sizes</dt><dd>{{ shirt.available_sizes }}</dd></div><div><dt>Availability</dt><dd>{% if shirt.in_stock %}In stock{% else %}Currently sold out{% endif %}</dd></div></dl>
-      {% if whatsapp_url %}<a class="btn btn-dark btn-wide" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">Ask about this shirt <span aria-hidden="true">↗</span></a>{% else %}<a class="btn btn-dark btn-wide" href="{% url 'contact' %}">Enquire about this shirt <span aria-hidden="true">→</span></a>{% endif %}
-      <p class="small-note">Need a different fit? <a href="{% url 'contact' %}">Ask about made-to-measure.</a></p>
+      <dl class="spec-list"><div><dt>Fabric</dt><dd>{{ shirt.fabric }}</dd></div><div><dt>Weave tag</dt><dd>{{ shirt.get_weave_display }}</dd></div><div><dt>Colour</dt><dd>{{ shirt.color }}</dd></div><div><dt>Available sizes</dt><dd>{{ shirt.available_sizes }}</dd></div><div><dt>Availability</dt><dd>{{ shirt.availability_display }}</dd></div></dl>
+      <a class="btn btn-dark btn-wide" href="{{ shirt_inquiry_url }}">Ask about this shirt <span aria-hidden="true">→</span></a>
+      <a class="btn btn-outline-gold btn-wide detail-secondary-action" href="{{ swatch_url }}">Request a swatch <span aria-hidden="true">→</span></a>
+      <p class="small-note">Choose your fit, fabric or occasion, and Morning or Evening time window on the inquiry form. Your details are saved before WhatsApp opens.</p>
     </div>
   </div>
 </div></section>

@@ -1,13 +1,21 @@
 {% extends "tailor_shop/base.html" %}
 {% block title %}Book a Measurement | {{ SHOP_NAME }}{% endblock %}
+{% block description %}Book a fitting or send a tailoring inquiry to {{ SHOP_NAME }} in Polur.{% endblock %}
+{% block og_title %}Book a Measurement | {{ SHOP_NAME }}{% endblock %}
+{% block og_description %}Book a fitting or send a tailoring inquiry to {{ SHOP_NAME }} in Polur.{% endblock %}
 {% block content %}
-<section class="page-hero"><div class="container"><p class="eyebrow">START A CONVERSATION</p><h1>Book a measurement</h1><p>Tell us a little about what you have in mind. We’ll be in touch to arrange a time.</p></div></section>
+<section class="page-hero"><div class="container"><p class="eyebrow">START A CONVERSATION</p><h1>Book a measurement</h1><p>Tell us a little about what you have in mind. We will be in touch to arrange a time.</p></div></section>
 <section class="section-pad"><div class="container contact-grid">
   <div class="contact-form-panel">
-    <p class="eyebrow">APPOINTMENT REQUEST</p><h2>Let’s find your fit.</h2>
+    <p class="eyebrow">FITTING INQUIRY</p><h2>Let's find your fit.</h2>
     <form method="post" novalidate>
       {% csrf_token %}
-      {% for field in form %}
+      {% if form.non_field_errors %}
+        <div class="form-error-summary" role="alert">
+          {% for error in form.non_field_errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+      {% endif %}
+      {% for field in form.visible_fields %}
         <div class="form-field{% if field.errors %} has-error{% endif %}">
           <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span aria-hidden="true"> *</span>{% endif %}</label>
           {{ field }}
@@ -15,12 +23,21 @@
           {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
         </div>
       {% endfor %}
-      <button class="btn btn-dark btn-wide" type="submit">Send appointment request <span aria-hidden="true">→</span></button>
+      {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+      <button class="btn btn-dark btn-wide" type="submit">Save inquiry and continue <span aria-hidden="true">→</span></button>
       <p class="small-note">Fields marked with * are required.</p>
     </form>
+    {% if whatsapp_url %}
+      <div class="whatsapp-handoff" role="status">
+        <p class="eyebrow">NEXT STEP</p>
+        <h3>Your inquiry is saved.</h3>
+        <p>Open WhatsApp to send the exact fit, fabric, time window, and shirt details to our team.</p>
+        <a class="btn btn-gold btn-wide" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">Continue on WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    {% endif %}
   </div>
   <aside class="contact-aside">
-    <div><p class="eyebrow">VISIT THE STUDIO</p><h2>A little more personal.</h2><p>We’d love to help you choose the right service, fabric, and fit.</p></div>
+    <div><p class="eyebrow">VISIT THE STUDIO</p><h2>A little more personal.</h2><p>We would love to help you choose the right service, fabric, and fit.</p></div>
     <div class="contact-detail"><span>Address</span><p>{{ SHOP_ADDRESS }}</p></div>
     <div class="contact-detail"><span>Hours</span><p>{{ SHOP_HOURS }}</p></div>
     <div class="contact-detail"><span>Call</span><a href="{{ SHOP_PHONE_LINK }}">{{ SHOP_PHONE_DISPLAY }}</a></div>

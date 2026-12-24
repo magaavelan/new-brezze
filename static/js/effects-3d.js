@@ -14,6 +14,7 @@
   }
 
   onReady(function () {
+    initThemeSwitcher();
     initScrollEffects();
 
     var targets = collectRevealTargets();
@@ -31,12 +32,61 @@
     }
   });
 
+  /* ---------- Live four-palette theme switcher ---------- */
+
+  function initThemeSwitcher() {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.theme-swatch[data-theme-choice]');
+    var themeColours = {
+      'navy-ivory': '#0F172A',
+      'emerald-cream': '#0D2B24',
+      'burgundy-linen': '#3B111C',
+      'midnight-gold': '#0B0F17'
+    };
+
+    if (!buttons.length) {
+      return;
+    }
+
+    function setTheme(theme, persist) {
+      if (!Object.prototype.hasOwnProperty.call(themeColours, theme)) {
+        theme = 'navy-ivory';
+      }
+
+      root.setAttribute('data-theme', theme);
+      Array.prototype.forEach.call(buttons, function (button) {
+        var isActive = button.getAttribute('data-theme-choice') === theme;
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) {
+        themeMeta.setAttribute('content', themeColours[theme]);
+      }
+
+      if (persist) {
+        try {
+          window.localStorage.setItem('nb_theme', theme);
+        } catch (error) {
+          /* The visual switch should still work when storage is unavailable. */
+        }
+      }
+    }
+
+    setTheme(root.getAttribute('data-theme') || 'navy-ivory', false);
+    Array.prototype.forEach.call(buttons, function (button) {
+      button.addEventListener('click', function () {
+        setTheme(button.getAttribute('data-theme-choice'), true);
+      });
+    });
+  }
+
   /* ---------- Sticky glass navigation + scroll progress ---------- */
 
   function initScrollEffects() {
     var header = document.querySelector('.site-header');
     var progress = document.querySelector('.scroll-progress');
-    var hero = document.querySelector('.hero');
     var ticking = false;
 
     function update() {
@@ -49,12 +99,7 @@
       }
 
       if (header) {
-        var threshold = 24;
-        if (hero) {
-          var heroBottom = hero.getBoundingClientRect().bottom + scrollTop;
-          threshold = heroBottom - header.offsetHeight;
-        }
-        header.classList.toggle('is-scrolled', scrollTop > threshold);
+        header.classList.toggle('is-scrolled', scrollTop > 40);
       }
       ticking = false;
     }
